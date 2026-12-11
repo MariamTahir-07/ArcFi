@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  /* Robinhood-inspired dark theme */
+  --background: #0f0f0f;
+  --foreground: #ffffff;
+  
+  /* Amazon Orange for primary actions */
+  --primary: #FF9900;
+  --primary-foreground: #0f0f0f;
+
+  /* Secondary colors */
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #a0a0a0;
+
+  /* Accent colors */
+  --accent: #FF9900;
+  --accent-foreground: #0f0f0f;
+
+  /* Border and input colors */
+  --border: #333333;
+  --input: #2a2a2a;
+  --ring: #FF9900;
+  
+  /* Destructive colors */
+  --destructive: #ff4444;
+  --destructive-foreground: #ffffff;
+  
+  /* Success colors */
+  --success: #00dd77;
+  --success-foreground: #0f0f0f;
+  
+  /* Card colors */
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  
+  /* Popover colors */
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  
+  /* Sidebar colors */
+  --sidebar-bg: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-border: #2a2a2a;
+  
+  /* Banking colors */
+  --income-color: #00dd77;
+  --expense-color: #ff4444;
+  --warning-color: #ffaa00;
+  --info-color: #4488ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Glass effect for cards */
+.glass-effect {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Neon lime accent text */
+.neon-text {
+  color: var(--primary);
+}
+
+/* Bold typography for Robinhood style */
+.heading-bold {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Card modern style */
+.card-modern {
+  border-radius: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px rgba(204, 255, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Gradient text for accents */
+.gradient-text {
+  background: linear-gradient(135deg, #FF9900, #FFA500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Flowing glow animation for logo */
+@keyframes flowing-glow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 153, 0, 0.4), 0 0 20px rgba(255, 153, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 153, 0, 0.6), 0 0 40px rgba(255, 153, 0, 0.3), inset 0 0 10px rgba(255, 153, 0, 0.1);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 153, 0, 0.4), 0 0 20px rgba(255, 153, 0, 0.2);
+  }
+}
+
+.logo-glow {
+  animation: flowing-glow 3s ease-in-out infinite;
+}
