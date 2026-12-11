@@ -8,7 +8,7 @@
 
 <h2 align='center'>ArcFi — AI Agents on Arc with USDC</h2>
 
-<h3 align='center'>🚀 <a href='https://hp-ai-agents-on-arc-main.vercel.app/'>Live Demo: hp-ai-agents-on-arc-main.vercel.app</a></h3>
+<h3 align='center'>🚀 <a href='https://hp-ai-agents-on-arc-main.vercel.app/'>Live Demo</a></h3>
 
 This project was built for the **AI Agents on Arc with USDC Hackathon**, reimagining retail banking through intelligent multi-agent systems powered by **Google’s Agent Development Kit (ADK)**, the **Agent-to-Agent (A2A) Protocol**, the **Gemini API**, and the **Arc blockchain** — a **USDC-native Layer-1** designed for stable, secure financial automation.
 
