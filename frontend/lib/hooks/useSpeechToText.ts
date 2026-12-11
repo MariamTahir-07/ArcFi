@@ -1,6 +1,11 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import type {
+  SpeechRecognitionEvent,
+  SpeechRecognitionErrorEvent,
+  SpeechRecognitionInstance,
+} from "@/lib/types/speech";
 
 interface UseSpeechToTextOptions {
   language?: string;
@@ -12,7 +17,7 @@ export function useSpeechToText(options: UseSpeechToTextOptions = {}) {
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const interimTranscriptRef = useRef("");
 
   const startListening = useCallback(() => {
@@ -22,8 +27,9 @@ export function useSpeechToText(options: UseSpeechToTextOptions = {}) {
 
     // Check browser support
     const SpeechRecognition =
-      typeof window !== "undefined" &&
-      (window.SpeechRecognition || (window as any).webkitSpeechRecognition);
+      typeof window !== "undefined"
+        ? window.SpeechRecognition || window.webkitSpeechRecognition
+        : undefined;
 
     if (!SpeechRecognition) {
       setError("Speech recognition is not supported in your browser");
@@ -41,7 +47,7 @@ export function useSpeechToText(options: UseSpeechToTextOptions = {}) {
         setError(null);
       };
 
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event: SpeechRecognitionEvent) => {
         interimTranscriptRef.current = "";
 
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -55,7 +61,7 @@ export function useSpeechToText(options: UseSpeechToTextOptions = {}) {
         }
       };
 
-      recognition.onerror = (event: any) => {
+      recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
         setError(`Speech recognition error: ${event.error}`);
         setIsListening(false);
       };

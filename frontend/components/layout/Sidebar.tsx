@@ -135,16 +135,19 @@ export function Sidebar() {
             <button
               onClick={() => {
                 // Check if Web3 wallet is available
-                if (typeof window !== 'undefined' && (window as any).ethereum) {
+                if (typeof window !== 'undefined' && window.ethereum) {
                   // Try to connect to MetaMask or other Web3 wallet
-                  (window as any).ethereum.request({ method: 'eth_requestAccounts' })
-                    .then((accounts: string[]) => {
-                      console.log('Connected wallet:', accounts[0]);
-                      alert('Wallet connected: ' + accounts[0]);
+                  window.ethereum.request({ method: 'eth_requestAccounts' })
+                    .then((accounts) => {
+                      const walletAccounts = accounts as string[];
+                      console.log('Connected wallet:', walletAccounts[0]);
+                      alert('Wallet connected: ' + walletAccounts[0]);
                     })
-                    .catch((error: any) => {
+                    .catch((error: unknown) => {
+                      const message =
+                        error instanceof Error ? error.message : String(error);
                       console.error('Wallet connection error:', error);
-                      alert('Wallet connection failed: ' + error.message);
+                      alert('Wallet connection failed: ' + message);
                     });
                 } else {
                   alert('Please install MetaMask or another Web3 wallet to use ArcFi');

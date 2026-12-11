@@ -157,7 +157,7 @@ export function AgentCollaborationFlow({
             <div>
               <p className="text-sm font-bold text-green-400 mb-1">Agent Consensus</p>
               <p className="text-xs text-white/70">
-                All agents agree: You're in strong financial health. Increase emergency fund to 6 months of expenses.
+                All agents agree: You&apos;re in strong financial health. Increase emergency fund to 6 months of expenses.
               </p>
             </div>
           </div>

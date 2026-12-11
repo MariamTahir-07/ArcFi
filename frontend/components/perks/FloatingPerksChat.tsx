@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { X, MessageCircle, ChevronDown, Gift } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { PerksChat } from "./PerksChat";
+import type { PerksSnapshotData } from "@/lib/types/perks";
 
 interface FloatingPerksChatProps {
   userId: string;
   isEnabled: boolean;
-  perksData: any;
+  perksData: PerksSnapshotData | null;
 }
 
 export function FloatingPerksChat({

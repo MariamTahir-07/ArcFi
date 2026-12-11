@@ -2,6 +2,11 @@ import { useState, useRef, KeyboardEvent, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Send, Loader2, Mic, MicOff } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type {
+  SpeechRecognitionEvent,
+  SpeechRecognitionErrorEvent,
+  SpeechRecognitionInstance,
+} from "@/lib/types/speech";
 
 interface ChatInputProps {
   onSendMessage: (message: string) => void;
@@ -20,7 +25,7 @@ export function ChatInput({
   const [micError, setMicError] = useState<string | null>(null);
   const [hasBrowserSupport, setHasBrowserSupport] = useState<boolean | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const recordingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Check browser support on mount
@@ -30,7 +35,8 @@ export function ChatInput({
       return;
     }
 
-    const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
+    const SpeechRecognition =
+      window.webkitSpeechRecognition || window.SpeechRecognition;
     setHasBrowserSupport(!!SpeechRecognition);
   }, []);
 
@@ -38,7 +44,8 @@ export function ChatInput({
   const initializeSpeechRecognition = () => {
     if (typeof window === 'undefined') return;
 
-    const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
+    const SpeechRecognition =
+      window.webkitSpeechRecognition || window.SpeechRecognition;
 
     if (!SpeechRecognition) {
       setMicError('Speech recognition not supported in this browser');
@@ -59,16 +66,13 @@ export function ChatInput({
         setMicError(null);
       };
 
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event: SpeechRecognitionEvent) => {
         let finalTranscript = '';
-        let interimTranscript = '';
 
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0].transcript;
           if (event.results[i].isFinal) {
             finalTranscript += transcript + ' ';
-          } else {
-            interimTranscript += transcript;
           }
         }
 
@@ -78,7 +82,7 @@ export function ChatInput({
         }
       };
 
-      recognition.onerror = (event: any) => {
+      recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
         console.log('⚠️ Speech recognition error:', event.error);
         let errorMsg = event.error;
 
@@ -122,7 +126,7 @@ export function ChatInput({
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (e) {
+        } catch {
           console.log('Speech recognition already stopped');
         }
       }
@@ -197,7 +201,7 @@ export function ChatInput({
         }
       } catch (error) {
         console.error('Error starting speech recognition:', error);
-        const err = error as any;
+        const err = error as { name?: string; message?: string };
         if (err.name === 'InvalidStateError') {
           console.log('Speech recognition already running, attempting restart');
           try {
